@@ -8,4 +8,8 @@ export class UsersService {
   create(data: { email: string; fullName: string; passwordHash: string }) {
     return this.prisma.user.create({ data });
   }
+
+  findByEmail(email: string) {
+    return this.prisma.user.findUnique({ where: { email } });
+  }
 }

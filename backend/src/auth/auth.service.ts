@@ -1,11 +1,16 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import bcrypt from 'bcrypt';
 import { UsersService } from '../users/users.service.js';
+import { JwtService } from '@nestjs/jwt';
 import { SignupDto } from './dto/signup.dto.js';
+import { SigninDto } from './dto/signin.dto.js';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async signup(dto: SignupDto) {
     const email = dto.email.trim().toLowerCase();
@@ -24,5 +29,28 @@ export class AuthService {
       }
       throw error;
     }
+  }
+
+  async signin(dto: SigninDto) {
+    const email = dto.email.trim().toLowerCase();
+    const user = await this.usersService.findByEmail(email);
+
+    const passwordOk = user
+      ? await bcrypt.compare(dto.password, user.passwordHash)
+      : false;
+
+    if (!user || !passwordOk) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+
+    const accessToken = await this.jwtService.signAsync({
+      sub: user.id,
+      email: user.email,
+    });
+
+    return {
+      accessToken,
+      user: { id: user.id, email: user.email, fullName: user.fullName },
+    };
   }
 }
