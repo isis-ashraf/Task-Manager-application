@@ -19,6 +19,7 @@ model User{
   passwordHash String
   createdAt DateTime @default(now())
   tasks Task[]
+  refreshTokens RefreshToken[]
 }
 
 model Task{
@@ -30,5 +31,17 @@ model Task{
   updatedAt DateTime @updatedAt
   userId Int
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique @db.Char(64)
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
   @@index([userId])
 }

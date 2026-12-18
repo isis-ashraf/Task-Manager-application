@@ -11,3 +11,7 @@ export async function signin(data: SigninInput) {
   const response = await api.post('/auth/signin', data);
   return response.data as SigninResponse;
 }
+
+export async function logout() {
+  await api.post('/auth/logout');
+}

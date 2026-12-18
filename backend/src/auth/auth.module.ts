@@ -4,11 +4,14 @@ import { AuthService } from './auth.service.js';
 import { UsersModule } from '../users/users.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { RefreshTokensService } from './refresh-token.service.js';
+import { PrismaModule } from '../prisma/prisma.module.js';
 
 @Module({
   controllers: [AuthController],
   imports: [
     UsersModule,
+    PrismaModule,
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
@@ -20,6 +23,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     }),
   ],
   exports: [JwtModule],
-  providers: [AuthService],
+  providers: [AuthService, RefreshTokensService],
 })
 export class AuthModule {}
