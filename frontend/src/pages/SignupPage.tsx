@@ -2,14 +2,13 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
-import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Container, Link, TextField, Typography } from '@mui/material';
 import { signupSchema, type SignupInput } from '../schemas/auth.schemas';
 import { signup } from '../api/auth.api';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link as RouterLink } from 'react-router-dom';
 
 export default function SignupPage() {
   const [serverError, setServerError] = useState<string | null>(null);
-  // const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
 
   const {
@@ -73,6 +72,15 @@ export default function SignupPage() {
           {isSubmitting ? 'Creating...' : 'Sign up'}
         </Button>
       </Box>
+
+      <Typography variant="body2">
+        <br></br>
+        Already have an account?{' '}
+        <Link component={RouterLink} to="/signin">
+            Sign in
+        </Link>
+      </Typography>
     </Container>
+    
   );
 }
