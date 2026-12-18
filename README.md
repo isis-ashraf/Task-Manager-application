@@ -48,7 +48,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `JWT_ACCESS_SECRET` in `.env` to a random value:
+Set `JWT_SECRET` in `.env` to a random value:
 
 ```bash
 node -p "require('crypto').randomBytes(32).toString('hex')"
