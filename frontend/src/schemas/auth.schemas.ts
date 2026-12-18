@@ -19,3 +19,10 @@ export const signinSchema = z.object({
 });
 
 export type SigninInput = z.infer<typeof signinSchema>;
+
+export const taskSchema = z.object({
+  title: z.string().trim().min(1, 'Title is required').max(255, 'Title is too long'),
+  description: z.string().max(2000, 'Description is too long').optional(),
+});
+
+export type TaskInput = z.infer<typeof taskSchema>;

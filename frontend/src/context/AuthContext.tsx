@@ -2,6 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { signin } from '../api/auth.api';
 import type { SigninInput } from '../schemas/auth.schemas';
 import type { User } from '../types/auth.types';
+import { setAccessToken as setApiToken} from '../api/client';
 
 interface AuthContextValue {
   user: User | null;
@@ -19,11 +20,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (data: SigninInput) => {
     const result = await signin(data);
+    setApiToken(result.accessToken);
     setUser(result.user);
     setAccessToken(result.accessToken);
   };
 
   const logout = () => {
+    setApiToken(null);
     setUser(null);
     setAccessToken(null);
   };
