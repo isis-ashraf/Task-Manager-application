@@ -19,6 +19,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       }),
     }),
   ],
+  exports: [JwtModule],
   providers: [AuthService],
 })
 export class AuthModule {}
