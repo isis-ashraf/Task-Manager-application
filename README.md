@@ -177,6 +177,7 @@ The application uses a few core design principles to keep the implementation str
 - Add email verification and password reset functionality.   
 - Introduce calenders, filtering and search for tasks.   
 - Set up a CI pipeline and production-ready Dockerfiles.   
+- Improve the UI/UX with more consistent styling, and responsive layouts
 
 ## Use of AI
 
